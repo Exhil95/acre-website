@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: acre-production-deploy
-  cancel-in-progress: false
+  # Only an explicit retry can supersede an earlier deployment waiting for a runner.
+  cancel-in-progress: ${{ github.ref == 'refs/heads/production' && contains(github.event.head_commit.message, '[retry on arm]') }}
 
 permissions:
   contents: read
@@ -16,7 +17,7 @@ jobs:
   deploy:
     name: Deploy over SFTP
     if: github.ref == 'refs/heads/production'
-    runs-on: ubuntu-latest
+    runs-on: ${{ contains(github.event.head_commit.message, '[retry on arm]') && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       SFTP_HOST: ftp.cluster121.hosting.ovh.net
