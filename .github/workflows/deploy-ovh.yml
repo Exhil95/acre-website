@@ -28,6 +28,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Test review moderation with isolated SQLite and fake mail
+        run: |
+          php -l reviews.php
+          node --check assets/reviews.js
+          node .github/test-reviews-api.cjs
+
       - name: Validate deployment secret
         shell: bash
         env:
@@ -95,7 +101,8 @@ jobs:
           for path in / /druk-3d-na-zamowienie.html /grawerowanie-ciecie-laserowe.html \
             /projektowanie-cad.html /dla-firm.html /wycena.html /technologia.html \
             /druk-3d-dla-hobbystow.html /akcesoria-astronomiczne.html \
-            /polityka-prywatnosci.html /robots.txt /sitemap.xml; do
+            /polityka-prywatnosci.html /realizacje.html /robots.txt /sitemap.xml \
+            /reviews.php /moderacja.html /assets/reviews.js /assets/reviews.css; do
             check_status "$path" 200
           done
           check_status "/__acre_smoke_missing_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.html" 404

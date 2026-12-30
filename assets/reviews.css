@@ -1,0 +1,64 @@
+#opinie {
+  scroll-margin-top: 76px;
+  border-block: 1px solid var(--line);
+  background: radial-gradient(800px 440px at 90% 0,rgba(196,122,69,.075),transparent 70%);
+}
+#opinie [hidden], .review-admin [hidden] {display:none}
+#opinie .section-head {align-items:center;margin-bottom:26px}
+#opinie button, .review-admin button {cursor:pointer}
+#opinie button:disabled, .review-admin button:disabled {opacity:.55;cursor:wait}
+#opinie .review-intro {max-width:670px;color:var(--muted);margin:16px 0 0}
+#opinie .review-score {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px}
+.review-score strong {font-size:30px;letter-spacing:-.03em}
+.review-score span:last-child,.review-message,.review-help {color:var(--muted)}
+.review-stars {color:var(--accent2);letter-spacing:.1em;font-size:20px;line-height:1.2}
+.review-stars .unfilled {color:#68717a}
+.review-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review-card,.review-form,.review-admin {border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3vw,32px)}
+.review-card {display:flex;flex-direction:column;gap:20px;overflow-wrap:anywhere}
+.review-card p {margin:0;white-space:pre-wrap;line-height:1.65}
+.review-card div:last-child {margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.review-card time {white-space:nowrap;color:var(--muted);font-size:13px}
+.review-help {font-size:14px;margin:20px 0 0}
+.review-help a,.review-form a,.review-admin a {color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+#reviews-more {margin-top:24px;background:transparent;color:var(--text)}
+#reviews-more:hover {border-color:var(--accent2)}
+.review-form {margin:24px 0;scroll-margin-top:98px;display:grid;gap:18px}
+.review-form label,.review-form legend {font-size:15px;font-weight:600}
+.review-form input[type=text],.review-form textarea {display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;font-weight:400;font-size:16px;color:var(--text);background:var(--bg);border:1px solid #49515b;border-radius:0}
+.review-form textarea {resize:vertical;min-height:110px}
+.review-form fieldset {border:0;padding:0;margin:0;min-width:0}
+.review-form legend {padding:0}
+.review-picker {display:flex;width:fit-content;margin:6px 0 0 -6px}
+.review-picker label {position:relative;cursor:pointer;line-height:44px;width:44px;text-align:center;font-size:34px;color:#77818c}
+.review-picker input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.review-picker label:has(:focus-visible),#opinie :focus-visible,.review-admin :focus-visible {outline:2px solid var(--accent2);outline-offset:3px}
+.review-picker:not(:has(label:hover)) label:has(:checked),
+.review-picker:not(:has(label:hover)) label:has(~ label :checked),
+.review-picker label:hover,.review-picker label:has(~ label:hover) {color:var(--accent2)}
+.review-form .review-agree {display:flex;gap:10px;font-weight:400}
+.review-agree input {accent-color:var(--accent2);width:18px;height:18px;flex-shrink:0;margin:3px 0}
+.review-form .review-help {margin:0}
+.review-form button {justify-self:start}
+.review-message:empty {display:none}
+.review-message.error {color:#ffb8a5}
+.review-admin {max-width:640px;margin:10vh auto}
+.review-admin h1 {font-size:36px;margin:18px 0}
+.review-admin .review-card {margin-bottom:20px}
+.review-admin .ghost {background:transparent;color:var(--text)}
+@media(min-width:901px){
+  .review-form {grid-template-columns:1fr 2fr;column-gap:40px}
+  .review-form label:has(textarea) {grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+  .review-form textarea {flex:1}
+  .review-form .review-help {grid-column:2}
+  .review-form .review-agree {grid-column:1/3;align-self:center}
+}
+@media(max-width:900px){
+  #opinie .section-head .btn {margin-top:20px}
+  .review-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .review-grid {grid-template-columns:1fr}
+  .review-form {padding:18px}
+  .review-form button {width:100%}
+}
